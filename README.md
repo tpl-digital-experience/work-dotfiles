@@ -29,8 +29,6 @@ See `.chezmoidata/packages.toml`. Docker Desktop is not installed with its cask
 - **optional**: terminal tools (starship, atuin, fzf, delta, neovim, ...), Ghostty,
   Dia, Herd, Postman, Sketch, JetBrains Toolbox, Bitwarden, Raycast and more. A
   failure here only prints a warning.
-- **Tailscale**: a system package, so `bootstrap.sh` asks for the admin password.
-  Approve its network extension on first launch.
 - **manual**: Adobe Creative Cloud needs admin. Install it from the IT self-service app.
 
 Microsoft products (Office, Teams, Outlook, OneDrive, Edge) are managed by work.
