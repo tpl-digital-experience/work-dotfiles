@@ -19,6 +19,20 @@ It asks for your git name and work email once.
 
 This repo is public. It holds no secrets and does not use Bitwarden.
 
+## No admin rights
+
+If your user is not an admin, the installer notices and works without sudo
+(force it with `WORK_USER_MODE=1`):
+
+- Homebrew goes in `~/homebrew`, and apps go in `~/Applications`.
+- `adobe-creative-cloud` and `zoom` need sudo. They are skipped. Install them
+  from the IT self-service app. The list is `adminCasks` in `packages.toml`.
+- The login shell stays zsh. A block appended to `~/.zshrc` starts fish.
+- The Xcode command line tools still need an admin once. The script stops and
+  tells you if they are missing.
+- Without bottles in a non-default prefix, some brews build from source, so the
+  first run is slower.
+
 ## Change the app list
 
 Edit `.chezmoidata/packages.toml`, then:

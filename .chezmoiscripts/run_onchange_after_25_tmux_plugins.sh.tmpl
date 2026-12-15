@@ -1,4 +1,4 @@
 #!/bin/bash
-# tmux.conf hash: {{ include "dot_config/tmux/tmux.conf" | sha256sum }}
+# tmux.conf hash: {{ include "dot_config/tmux/tmux.conf.tmpl" | sha256sum }}
 [ -d "$HOME/.tmux/plugins/tpm" ] && "$HOME/.tmux/plugins/tpm/bin/install_plugins" all
 exit 0

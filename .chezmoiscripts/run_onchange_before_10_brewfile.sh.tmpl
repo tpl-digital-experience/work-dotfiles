@@ -7,14 +7,25 @@
 {{- end }}
 {{- end }}
 # packages hash: {{ .homebrew | toJson | sha256sum }}
+eval "$({{ .homebrewPath }}/bin/brew shellenv)"
 # --no-upgrade: install what is missing, never upgrade everything else.
 export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_INSTALL_CLEANUP=1
-brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE
+{{ if .userMode -}}
+# No admin rights: apps go in ~/Applications, and casks that need sudo are skipped.
+export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
+mkdir -p "$HOME/Applications"
+{{ end -}}
+brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE{{ if .userMode }} || echo "!! some packages failed (casks that need sudo cannot install without admin rights)" >&2{{ end }}
 {{ range .homebrew.brews -}}
 brew {{ . | quote }}
 {{ end -}}
 {{ range .homebrew.casks -}}
+{{ if not (and $.userMode (has . $.homebrew.adminCasks)) -}}
 cask {{ . | quote }}
 {{ end -}}
+{{ end -}}
 BREWFILE
+{{ if .userMode -}}
+echo "Skipped (need admin, ask IT or use self-service): {{ join ", " .homebrew.adminCasks }}"
+{{ end -}}

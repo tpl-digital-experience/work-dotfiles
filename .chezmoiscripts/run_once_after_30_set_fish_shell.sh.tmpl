@@ -1,3 +1,4 @@
+{{ if not .userMode -}}
 #!/bin/sh
 
 # Set fish as the default shell.
@@ -23,3 +24,4 @@ if [ "$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')" != "$FISH_PAT
 else
   echo "✓ Fish is already your default shell"
 fi
+{{ end -}}
