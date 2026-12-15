@@ -28,12 +28,26 @@ If your user is not an admin, the installer notices and works without sudo
 (force it with `WORK_USER_MODE=1`):
 
 - Homebrew goes in `~/homebrew`, and apps go in `~/Applications`.
-- `adobe-creative-cloud` and `docker-desktop` need sudo. They are skipped. Install it
+- `adobe-creative-cloud` needs sudo. It is skipped. Install it
   from the IT self-service app. The list is `adminCasks` in `packages.toml`.
 - The Xcode command line tools still need an admin once. The script stops and
   tells you if they are missing.
 - Without bottles in a non-default prefix, some brews build from source, so the
   first run is slower.
+
+## Do not run it through `su`
+
+Run the install line as the user who owns the Mac. Under `su adminuser`, `$HOME`
+is the admin's home: apps and dotfiles install there, and the admin keychain
+keeps asking to be reset. The script refuses to run as the wrong user.
+
+The only admin step is the Xcode command line tools. Run that one with su:
+
+```sh
+su adminuser -c 'curl -fsSL https://raw.githubusercontent.com/tpl-digital-experience/work-dotfiles/main/admin-steps.sh | sh'
+```
+
+Docker Desktop runs without admin rights. It installs to `~/Applications`.
 
 ## Change the app list
 

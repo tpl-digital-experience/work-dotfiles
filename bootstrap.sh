@@ -7,6 +7,17 @@ set -eu
 
 step() { printf '\n==> %s\n' "$1"; }
 
+# Run this as the person who owns the Mac, NOT through `su adminuser`. Under su,
+# $HOME is the admin's home, so everything installs there, and the admin's
+# keychain (never unlocked in your session) keeps asking to be reset.
+# Admin-only steps are in admin-steps.sh; run that one with su instead.
+CONSOLE_USER=$(stat -f %Su /dev/console)
+if [ "$(id -un)" != "$CONSOLE_USER" ] && [ -z "${ALLOW_OTHER_USER:-}" ]; then
+  echo "You are running as '$(id -un)', but '$CONSOLE_USER' is logged in." >&2
+  echo "Run this as '$CONSOLE_USER' (no su). Admin-only steps: see admin-steps.sh in the README." >&2
+  exit 1
+fi
+
 # No admin rights (or WORK_USER_MODE=1): no sudo, so Homebrew goes in ~/homebrew,
 # apps go in ~/Applications, and the login shell is left alone.
 USER_MODE=${WORK_USER_MODE:-}
