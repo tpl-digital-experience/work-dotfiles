@@ -23,12 +23,14 @@ brews = [
   "zoxide",
 ]
 casks = [
+  "adobe-creative-cloud",
   "appcleaner",
   "claude",
   "font-jetbrains-mono-nerd-font",
   "google-chrome",
   "obsidian",
   "raycast",
+  "sketch",
   "slack",
   "stats",
   "syncthing-app",
