@@ -1,0 +1,30 @@
+set fish_greeting
+set -gx SHELL {{ .homebrewPath }}/bin/fish
+
+set -gx LANG "en_US.UTF-8"
+set -gx LC_CTYPE "en_US.UTF-8"
+
+set -gx XDG_DATA_HOME $HOME/.local/share
+set -gx XDG_CONFIG_HOME $HOME/.config
+set -gx XDG_STATE_HOME $HOME/.local/state
+set -gx FISH_CONFIG_HOME $XDG_CONFIG_HOME/fish
+
+set -gx EDITOR nvim
+set -gx PAGER bat
+set -gx VISUAL $EDITOR
+
+eval ({{ .homebrewPath }}/bin/brew shellenv)
+
+for file in $FISH_CONFIG_HOME/custom.d/*.fish
+    source $file
+end
+
+set -gx PNPM_HOME $XDG_DATA_HOME/pnpm
+fish_add_path $PNPM_HOME
+
+if status is-interactive
+    type -q mise; and mise activate fish | source
+    type -q starship; and starship init fish | source
+    type -q zoxide; and zoxide init fish | source
+end
+type -q direnv; and direnv hook fish | source

@@ -7,18 +7,17 @@ by work. They are not here, and the install script fails if one is added.
 
 ## Install
 
-The repo is private, so sign in to GitHub first. On a blank Mac:
+On the work Mac, one line. It needs nothing installed first:
 
 ```sh
-xcode-select --install
+/bin/sh -c "$(curl -fsSL https://raw.githubusercontent.com/tpl-digital-experience/work-dotfiles/main/bootstrap.sh)"
 ```
 
-Finish the dialog. Then install Homebrew from https://brew.sh, and:
+It installs the Xcode command line tools, Homebrew and chezmoi, then applies
+this repo: apps and brews, fish, starship, tmux, lazygit, mise and a git config.
+It asks for your git name and work email once.
 
-```sh
-brew install gh && gh auth login --web --git-protocol https
-gh repo clone tpl-digital-experience/work-dotfiles ~/work-dotfiles && sh ~/work-dotfiles/bootstrap.sh
-```
+This repo is public. It holds no secrets and does not use Bitwarden.
 
 ## Change the app list
 

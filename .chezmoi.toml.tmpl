@@ -1,0 +1,8 @@
+{{- $name := promptStringOnce . "gitName" "Git name" "Mehrad" -}}
+{{- $email := promptStringOnce . "gitEmail" "Git email (work)" -}}
+{{- $brew := "/opt/homebrew" -}}
+{{- if ne .chezmoi.arch "arm64" }}{{ $brew = "/usr/local" }}{{ end -}}
+[data]
+  homebrewPath = {{ $brew | quote }}
+  gitName = {{ $name | quote }}
+  gitEmail = {{ $email | quote }}

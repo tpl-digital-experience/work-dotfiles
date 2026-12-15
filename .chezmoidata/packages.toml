@@ -34,3 +34,6 @@ casks = [
   "syncthing-app",
   "zoom",
 ]
+
+[fisher]
+plugins = ["jorgebucaran/fisher", "PatrickF1/fzf.fish"]
