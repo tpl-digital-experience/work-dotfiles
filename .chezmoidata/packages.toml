@@ -28,7 +28,7 @@ brews = [
   "pnpm",
   "ripgrep",
   "starship",
-  "tldr",
+  "tealdeer",
   "tmux",
   "watch",
   "zoxide",
