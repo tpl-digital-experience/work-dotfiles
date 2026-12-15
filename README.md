@@ -36,6 +36,13 @@ The install script fails if one is added to the list.
 Your login shell stays zsh. `~/.zshrc` gets a three-line block at the end that
 loads `~/.config/zsh/work.zsh` (starship, zoxide, atuin, fzf, aliases).
 
+## Terminal look
+
+Apple Terminal gets a `Work` profile (copied from the personal Mac: Clear Dark,
+JetBrainsMono Nerd Font) and it becomes the default. The prompt is plain
+starship. If Terminal does not pick it up, double-click
+`~/.config/terminal/Work.terminal`, then set it as Default in Terminal settings.
+
 ## Change the list
 
 Edit `.chezmoidata/packages.toml`, then:

@@ -52,4 +52,4 @@ fi
 step "Running chezmoi init --apply"
 chezmoi init --apply tpl-digital-experience/work-dotfiles
 
-step "Done. Open Ghostty."
+step "Done. Quit Terminal and open it again."

@@ -1,0 +1,14 @@
+#!/bin/sh
+# profile hash: {{ include "dot_config/terminal/Work.terminal" | sha256sum }}
+# Make Apple Terminal look like the personal Mac: add the "Work" profile, set it as default.
+profile="$HOME/.config/terminal/Work.terminal"
+tmp=$(mktemp)
+defaults export com.apple.Terminal "$tmp" 2>/dev/null || printf '<?xml version="1.0"?><plist version="1.0"><dict/></plist>' > "$tmp"
+plutil -extract "Window Settings" raw "$tmp" >/dev/null 2>&1 || plutil -insert "Window Settings" -xml '<dict/>' "$tmp"
+plutil -replace "Window Settings.Work" -xml "$(plutil -convert xml1 -o - "$profile" | sed -n '/<dict>/,/<\/plist>/p' | sed '$d')" "$tmp"
+plutil -replace "Default Window Settings" -string Work "$tmp"
+plutil -replace "Startup Window Settings" -string Work "$tmp"
+defaults import com.apple.Terminal "$tmp"
+rm -f "$tmp"
+echo "Terminal profile 'Work' set as default. Quit Terminal and open it again."
+exit 0
