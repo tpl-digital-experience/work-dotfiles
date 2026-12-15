@@ -46,6 +46,12 @@ eval "$("$BREW_PREFIX/bin/brew" shellenv)"
 step "Installing chezmoi"
 brew install chezmoi
 
+# On a re-run the checkout already exists, and `chezmoi init` only clones when
+# there is none: it would apply a stale copy. Pull first.
+if chezmoi git -- rev-parse --git-dir >/dev/null 2>&1; then
+  step "Updating the existing checkout"
+  chezmoi git -- pull --ff-only
+fi
 step "Running chezmoi init --apply"
 chezmoi init --apply tpl-digital-experience/work-dotfiles
 

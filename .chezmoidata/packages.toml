@@ -30,7 +30,6 @@ casks = [
   "appcleaner",
   "claude",
   "font-jetbrains-mono-nerd-font",
-  "google-chrome",
   "obsidian",
   "raycast",
   "sketch",
