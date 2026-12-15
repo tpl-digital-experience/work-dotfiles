@@ -2,17 +2,13 @@
 # Append-only: never replace a ~/.zshrc that IT or the user already has.
 existing=$(cat)
 [ -n "$existing" ] && printf '%s\n' "$existing"
-{{ if .userMode -}}
 case "$existing" in
   *"work-dotfiles"*) ;;
   *) cat <<'BLOCK'
-# >>> work-dotfiles: no admin rights, so the login shell cannot be fish. Switch here.
-if [[ -o interactive ]] && [[ -z "$FISH_VERSION" ]] && [[ -x {{ .homebrewPath }}/bin/fish ]]; then
-  exec {{ .homebrewPath }}/bin/fish
-fi
+# >>> work-dotfiles
+[ -f "$HOME/.config/zsh/work.zsh" ] && source "$HOME/.config/zsh/work.zsh"
 # <<< work-dotfiles
 BLOCK
   ;;
 esac
-{{ end -}}
 exit 0

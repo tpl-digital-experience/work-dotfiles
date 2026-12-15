@@ -6,7 +6,7 @@
 [homebrew]
 # Casks that install with a .pkg and need sudo. Skipped when the user has no
 # admin rights (userMode); install them through the IT self-service app instead.
-adminCasks = ["adobe-creative-cloud"]
+adminCasks = ["adobe-creative-cloud", "docker-desktop"]
 brews = [
   "atuin",
   "bat",
@@ -15,6 +15,9 @@ brews = [
   "btop",
   "chezmoi",
   "direnv",
+  "docker",
+  "docker-buildx",
+  "docker-compose",
   "duf",
   "dust",
   "eza",
@@ -39,12 +42,15 @@ brews = [
   "tmux",
   "watch",
   "zoxide",
+  "zsh-autosuggestions",
+  "zsh-syntax-highlighting",
 ]
 casks = [
   "adobe-creative-cloud",
   "appcleaner",
   "bitwarden",
   "claude",
+  "docker-desktop",
   "font-jetbrains-mono-nerd-font",
   "ghostty",
   "jetbrains-toolbox",

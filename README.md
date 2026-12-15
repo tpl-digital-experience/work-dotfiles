@@ -13,8 +13,11 @@ On the work Mac, one line. It needs nothing installed first:
 /bin/sh -c "$(curl -fsSL https://raw.githubusercontent.com/tpl-digital-experience/work-dotfiles/main/bootstrap.sh)"
 ```
 
+It keeps zsh as your login shell and loads starship, zoxide, atuin, fzf and more
+from `~/.config/zsh/work.zsh`. fish is installed but not the default.
+
 It installs the Xcode command line tools, Homebrew and chezmoi, then applies
-this repo: apps and brews, fish, starship, tmux, lazygit, mise and a git config.
+this repo: apps and brews, zsh setup, starship, tmux, lazygit, mise and a git config.
 It asks for your git name and work email once.
 
 This repo is public. It holds no secrets and does not use Bitwarden.
@@ -25,9 +28,8 @@ If your user is not an admin, the installer notices and works without sudo
 (force it with `WORK_USER_MODE=1`):
 
 - Homebrew goes in `~/homebrew`, and apps go in `~/Applications`.
-- `adobe-creative-cloud` needs sudo. It is skipped. Install it
+- `adobe-creative-cloud` and `docker-desktop` need sudo. They are skipped. Install it
   from the IT self-service app. The list is `adminCasks` in `packages.toml`.
-- The login shell stays zsh. A block appended to `~/.zshrc` starts fish.
 - The Xcode command line tools still need an admin once. The script stops and
   tells you if they are missing.
 - Without bottles in a non-default prefix, some brews build from source, so the

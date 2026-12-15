@@ -1,0 +1,46 @@
+# Managed by work-dotfiles. Sourced from ~/.zshrc. Edit in the chezmoi repo, not here.
+eval "$({{ .homebrewPath }}/bin/brew shellenv)"
+
+export EDITOR=nvim VISUAL=nvim PAGER=bat
+export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share" XDG_STATE_HOME="$HOME/.local/state"
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# Colored man pages through bat.
+export MANPAGER="sh -c 'col -bx | bat -l man -p'" MANROFFOPT=-c
+
+# History
+HISTFILE="$HOME/.zsh_history"; HISTSIZE=50000; SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE EXTENDED_HISTORY AUTO_CD INTERACTIVE_COMMENTS
+
+# Completion (brew's completions first)
+FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH"
+autoload -Uz compinit && compinit -C
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' menu select
+
+# fzf: Catppuccin Mocha colors
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border=rounded --info=inline \
+--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
+--color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
+--color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
+command -v fzf >/dev/null && source <(fzf --zsh)
+
+command -v zoxide   >/dev/null && eval "$(zoxide init zsh)"
+command -v mise     >/dev/null && eval "$(mise activate zsh)"
+command -v direnv   >/dev/null && eval "$(direnv hook zsh)"
+# After fzf, so Ctrl-R is atuin (local history search, no account).
+command -v atuin    >/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+alias n=nvim b=bat lg=lazygit
+alias l='eza -lh1s old --icons' ll='eza -lhs old --icons' la='eza -lahs old --icons'
+alias gst='git status -sb' glg='git log --oneline --graph --decorate -20' gdf='git diff'
+alias ga='git add' gc='git commit' gp='git push' gl='git pull' gd='git diff' gco='git checkout'
+alias du=dust df=duf top=btop
+alias cz=chezmoi cza='chezmoi apply'
+
+# Last: autosuggestions, then syntax highlighting (must be the final plugin).
+[ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[ -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Let the docker CLI find the brew compose and buildx plugins. Idempotent.
+command -v jq >/dev/null 2>&1 || exit 0
+dir="{{ .homebrewPath }}/lib/docker/cli-plugins"
+f="$HOME/.docker/config.json"
+mkdir -p "$HOME/.docker"
+[ -s "$f" ] || echo '{}' > "$f"
+jq --arg d "$dir" '.cliPluginsExtraDirs = (((.cliPluginsExtraDirs // []) + [$d]) | unique)' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+exit 0
