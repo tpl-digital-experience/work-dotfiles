@@ -12,6 +12,7 @@ brews = [
   "docker",
   "docker-buildx",
   "docker-compose",
+  "composer",
   "node",
   "php",
   "pnpm",
@@ -21,7 +22,6 @@ casks = [
   "claude",
   "claude-code",
   "docker-desktop",
-  "google-chrome",
   "visual-studio-code",
 ]
 

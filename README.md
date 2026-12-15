@@ -23,8 +23,8 @@ Set `ADMIN_USER=name` to skip the "which admin" question.
 
 See `.chezmoidata/packages.toml`.
 
-- **required**: Chrome, Docker (CLI + Desktop), Claude (app + Claude Code), VS Code,
-  node, php, pnpm, yarn. If one fails, the run fails.
+- **required**: Docker (CLI + Desktop), Claude (app + Claude Code), VS Code,
+  node, php, composer, pnpm, yarn. If one fails, the run fails.
 - **optional**: terminal tools (starship, atuin, fzf, delta, neovim, ...), Ghostty,
   Dia, Herd, Postman, Sketch, JetBrains Toolbox, Bitwarden, Raycast and more. A
   failure here only prints a warning.
