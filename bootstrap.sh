@@ -16,21 +16,24 @@ die() { printf '!! %s\n' "$1" >&2; exit 1; }
 ME=$(id -un)
 [ "$ME" = "$(stat -f %Su /dev/console)" ] || die "Run this as the logged-in user, without su."
 
+# Sets ADMIN_USER: the only other admin account, or ask.
+find_admin() {
+  [ -z "${ADMIN_USER:-}" ] || return 0
+  admins=$(dscl . -read /Groups/admin GroupMembership | tr ' ' '\n' | grep -vE "^(GroupMembership:|root|$ME|_.*)$" || true)
+  if [ "$(printf '%s\n' "$admins" | grep -c .)" = 1 ]; then
+    ADMIN_USER=$admins
+  else
+    printf 'Admin username: '; read -r ADMIN_USER
+  fi
+}
+
 need_admin=
 xcode-select -p >/dev/null 2>&1 || need_admin=1
 [ -x "$BREW/bin/brew" ] || [ -w "$BREW" ] || need_admin=1
 
 if [ -n "$need_admin" ]; then
   step "Admin rights are needed once (command line tools, $BREW)"
-  if [ -z "${ADMIN_USER:-}" ]; then
-    # The admin accounts on this Mac, other than you and root.
-    admins=$(dscl . -read /Groups/admin GroupMembership | tr ' ' '\n' | grep -vE "^(GroupMembership:|root|$ME|_.*)$" || true)
-    if [ "$(printf '%s\n' "$admins" | grep -c .)" = 1 ]; then
-      ADMIN_USER=$admins
-    else
-      printf 'Admin username: '; read -r ADMIN_USER
-    fi
-  fi
+  find_admin
   tmp=$(mktemp /tmp/work-admin.XXXXXX); chmod 755 "$tmp"
   curl -fsSL "$RAW/admin-steps.sh" -o "$tmp"
   echo "Enter the password for '$ADMIN_USER' (it may ask twice)."
@@ -51,5 +54,20 @@ if chezmoi git -- rev-parse --git-dir >/dev/null 2>&1; then
 fi
 step "Running chezmoi init --apply"
 chezmoi init --apply tpl-digital-experience/work-dotfiles
+
+# Tailscale is a system package, so it needs the admin password.
+if [ ! -d /Applications/Tailscale.app ]; then
+  step "Tailscale (needs admin rights)"
+  if brew fetch --cask tailscale-app; then
+    find_admin
+    dir=$(mktemp -d /tmp/work-tailscale.XXXXXX); chmod 755 "$dir"
+    cp "$(brew --cache --cask tailscale-app)" "$dir/Tailscale.pkg"; chmod 644 "$dir/Tailscale.pkg"
+    echo "Enter the password for '$ADMIN_USER' (it may ask twice)."
+    su "$ADMIN_USER" -c "sudo installer -pkg '$dir/Tailscale.pkg' -target /" || echo "!! Tailscale was not installed. Run this script again." >&2
+    rm -rf "$dir"
+  else
+    echo "!! Tailscale download failed" >&2
+  fi
+fi
 
 step "Done. Quit Terminal and open it again."
