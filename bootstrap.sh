@@ -2,7 +2,7 @@
 # Bootstrap the work Mac. Run from a terminal:
 #   sh bootstrap.sh
 # Installs Xcode CLT, Homebrew and chezmoi, then runs `chezmoi init --apply`:
-# apps, brews, fish, tmux, starship, git config. No GitHub login, no secrets.
+# apps, brews, fish, starship, git config. No GitHub login, no secrets.
 set -eu
 
 step() { printf '\n==> %s\n' "$1"; }

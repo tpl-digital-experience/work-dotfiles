@@ -17,7 +17,7 @@ It keeps zsh as your login shell and loads starship, zoxide, atuin, fzf and more
 from `~/.config/zsh/work.zsh`. fish is installed but not the default.
 
 It installs the Xcode command line tools, Homebrew and chezmoi, then applies
-this repo: apps and brews, zsh setup, starship, tmux, lazygit, mise and a git config.
+this repo: apps and brews, zsh setup, starship, lazygit, mise and a git config.
 It asks for your git name and work email once.
 
 This repo is public. It holds no secrets and does not use Bitwarden.
