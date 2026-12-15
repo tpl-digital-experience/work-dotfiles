@@ -6,7 +6,7 @@
 [homebrew]
 # Casks that install with a .pkg and need sudo. Skipped when the user has no
 # admin rights (userMode); install them through the IT self-service app instead.
-adminCasks = ["adobe-creative-cloud", "zoom"]
+adminCasks = ["adobe-creative-cloud"]
 brews = [
   "bat",
   "bat-extras",
@@ -38,13 +38,13 @@ casks = [
   "appcleaner",
   "claude",
   "font-jetbrains-mono-nerd-font",
+  "ghostty",
   "obsidian",
   "raycast",
   "sketch",
-  "slack",
   "stats",
   "syncthing-app",
-  "zoom",
+  "thebrowsercompany-dia",
 ]
 
 [fisher]

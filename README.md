@@ -25,7 +25,7 @@ If your user is not an admin, the installer notices and works without sudo
 (force it with `WORK_USER_MODE=1`):
 
 - Homebrew goes in `~/homebrew`, and apps go in `~/Applications`.
-- `adobe-creative-cloud` and `zoom` need sudo. They are skipped. Install them
+- `adobe-creative-cloud` needs sudo. It is skipped. Install it
   from the IT self-service app. The list is `adminCasks` in `packages.toml`.
 - The login shell stays zsh. A block appended to `~/.zshrc` starts fish.
 - The Xcode command line tools still need an admin once. The script stops and
