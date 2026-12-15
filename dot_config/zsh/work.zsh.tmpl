@@ -5,6 +5,7 @@ export EDITOR=nvim VISUAL=nvim PAGER=bat
 export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share" XDG_STATE_HOME="$HOME/.local/state"
 typeset -U path
 path=("$HOME/.local/bin" $path)
+path+=("$HOME/.docker/bin")  # Docker Desktop helpers
 
 # Colored man pages through bat.
 export MANPAGER="sh -c 'col -bx | bat -l man -p'" MANROFFOPT=-c

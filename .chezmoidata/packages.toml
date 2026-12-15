@@ -21,7 +21,6 @@ brews = [
 casks = [
   "claude",
   "claude-code",
-  "docker-desktop",
   "visual-studio-code",
 ]
 

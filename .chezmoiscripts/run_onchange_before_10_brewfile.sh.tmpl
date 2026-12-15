@@ -25,6 +25,19 @@ cask {{ . | quote }}
 {{ end -}}
 BREWFILE
 
+# Docker Desktop: the cask links into /usr/local/bin, which needs admin rights.
+# Copy the app into ~/Applications instead. brew fetch checks the download.
+# The docker CLI comes from the brew formulae above.
+if [ ! -d "$HOME/Applications/Docker.app" ] && [ ! -d /Applications/Docker.app ]; then
+  echo "==> Docker Desktop"
+  brew fetch --cask docker-desktop || { echo "!! Docker Desktop download failed" >&2; exit 1; }
+  mnt=$(mktemp -d)
+  hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$(brew --cache --cask docker-desktop)" >/dev/null || { echo "!! Could not open Docker.dmg" >&2; exit 1; }
+  if ditto "$mnt/Docker.app" "$HOME/Applications/Docker.app"; then ok=1; else ok=; rm -rf "$HOME/Applications/Docker.app"; fi
+  hdiutil detach "$mnt" >/dev/null
+  [ -n "$ok" ] || { echo "!! Could not copy Docker.app" >&2; exit 1; }
+fi
+
 echo "==> Optional"
 brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE || echo "!! Some optional packages failed. Run chezmoi apply to retry." >&2
 {{ range .optional.brews -}}

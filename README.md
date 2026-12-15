@@ -21,7 +21,8 @@ Set `ADMIN_USER=name` to skip the "which admin" question.
 
 ## What it installs
 
-See `.chezmoidata/packages.toml`.
+See `.chezmoidata/packages.toml`. Docker Desktop is not installed with its cask
+(that needs admin rights). The script copies `Docker.app` into `~/Applications`.
 
 - **required**: Docker (CLI + Desktop), Claude (app + Claude Code), VS Code,
   node, php, composer, pnpm, yarn. If one fails, the run fails.
