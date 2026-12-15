@@ -11,6 +11,7 @@ brews = [
   "atuin",
   "bat",
   "bat-extras",
+  "bitwarden-cli",
   "btop",
   "chezmoi",
   "direnv",
