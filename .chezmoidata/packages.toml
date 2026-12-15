@@ -9,20 +9,28 @@
 adminCasks = ["adobe-creative-cloud", "zoom"]
 brews = [
   "bat",
+  "bat-extras",
+  "btop",
   "chezmoi",
+  "direnv",
   "eza",
   "fd",
+  "fish",
   "fzf",
   "gh",
   "git",
   "gitleaks",
+  "htop",
   "jq",
   "lazygit",
   "mise",
   "neovim",
   "pnpm",
   "ripgrep",
+  "starship",
+  "tldr",
   "tmux",
+  "watch",
   "zoxide",
 ]
 casks = [
