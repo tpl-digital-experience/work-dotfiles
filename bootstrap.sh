@@ -32,6 +32,6 @@ fi
 gh auth setup-git
 
 step "Running chezmoi init --apply"
-chezmoi init --apply mehrad-meraji/work-dotfiles
+chezmoi init --apply tpl-digital-experience/work-dotfiles
 
 step "Done. Open a new terminal."

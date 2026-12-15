@@ -17,7 +17,7 @@ Finish the dialog. Then install Homebrew from https://brew.sh, and:
 
 ```sh
 brew install gh && gh auth login --web --git-protocol https
-gh repo clone mehrad-meraji/work-dotfiles ~/work-dotfiles && sh ~/work-dotfiles/bootstrap.sh
+gh repo clone tpl-digital-experience/work-dotfiles ~/work-dotfiles && sh ~/work-dotfiles/bootstrap.sh
 ```
 
 ## Change the app list
