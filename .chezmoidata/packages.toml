@@ -1,0 +1,36 @@
+# Apps and tools for the work Mac. Edit this list, then run `chezmoi apply`.
+# Do NOT add Microsoft products (Office, Teams, Outlook, OneDrive, Edge,
+# VS Code): work manages those. The brewfile script refuses to run if one
+# is listed.
+
+[homebrew]
+brews = [
+  "bat",
+  "chezmoi",
+  "eza",
+  "fd",
+  "fzf",
+  "gh",
+  "git",
+  "gitleaks",
+  "jq",
+  "lazygit",
+  "mise",
+  "neovim",
+  "pnpm",
+  "ripgrep",
+  "tmux",
+  "zoxide",
+]
+casks = [
+  "appcleaner",
+  "claude",
+  "font-jetbrains-mono-nerd-font",
+  "google-chrome",
+  "obsidian",
+  "raycast",
+  "slack",
+  "stats",
+  "syncthing-app",
+  "zoom",
+]

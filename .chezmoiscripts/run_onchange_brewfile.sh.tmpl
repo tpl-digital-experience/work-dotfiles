@@ -1,0 +1,20 @@
+#!/bin/sh
+{{- /* Guard: work manages Microsoft products. Fail loudly if one sneaks in. */}}
+{{- $all := concat .homebrew.brews .homebrew.casks }}
+{{- range $all }}
+{{- if regexMatch "(?i)microsoft|office|teams|outlook|onedrive|edge|visual-studio-code|vscode" . }}
+{{- fail (printf "%q is a Microsoft product; work manages it. Remove it from .chezmoidata/packages.toml" .) }}
+{{- end }}
+{{- end }}
+# packages hash: {{ .homebrew | toJson | sha256sum }}
+# --no-upgrade: install what is missing, never upgrade everything else.
+export HOMEBREW_NO_AUTO_UPDATE=1
+export HOMEBREW_NO_INSTALL_CLEANUP=1
+brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE
+{{ range .homebrew.brews -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ range .homebrew.casks -}}
+cask {{ . | quote }}
+{{ end -}}
+BREWFILE
