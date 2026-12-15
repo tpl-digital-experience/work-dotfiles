@@ -1,55 +1,42 @@
 # work-dotfiles
 
-chezmoi setup for the work Mac. It installs apps with Homebrew and nothing else.
-
-Microsoft products (Office, Teams, Outlook, OneDrive, Edge, VS Code) are managed
-by work. They are not here, and the install script fails if one is added.
+chezmoi setup for the work Mac. Everything installs in your own home folder.
 
 ## Install
 
-On the work Mac, one line. It needs nothing installed first:
+Run as the user who owns the Mac. **Do not use `su`**: under `su`, `$HOME` is the
+admin's home, so everything installs there and the admin keychain keeps asking to
+be reset.
 
 ```sh
 /bin/sh -c "$(curl -fsSL https://raw.githubusercontent.com/tpl-digital-experience/work-dotfiles/main/bootstrap.sh)"
 ```
 
-It keeps zsh as your login shell and loads starship, zoxide, atuin, fzf and more
-from `~/.config/zsh/work.zsh`. fish is installed but not the default.
+Two steps need admin rights: the Xcode command line tools, and a `/opt/homebrew`
+folder owned by you (so Homebrew needs no sudo and uses ready-made downloads).
+The script asks for the admin's password, only if they are missing. It runs
+`admin-steps.sh` through `su <admin> -c "sudo ..."`. It may ask twice.
 
-It installs the Xcode command line tools, Homebrew and chezmoi, then applies
-this repo: apps and brews, zsh setup, starship, lazygit, mise and a git config.
-It asks for your git name and work email once.
+Set `ADMIN_USER=name` to skip the "which admin" question.
 
-This repo is public. It holds no secrets and does not use Bitwarden.
+## What it installs
 
-## No admin rights
+See `.chezmoidata/packages.toml`.
 
-If your user is not an admin, the installer notices and works without sudo
-(force it with `WORK_USER_MODE=1`):
+- **required**: Chrome, Docker (CLI + Desktop), Claude (app + Claude Code), VS Code,
+  node, php, pnpm, yarn. If one fails, the run fails.
+- **optional**: terminal tools (starship, atuin, fzf, delta, neovim, ...), Ghostty,
+  Dia, Herd, Postman, Sketch, JetBrains Toolbox, Bitwarden, Raycast and more. A
+  failure here only prints a warning.
+- **manual**: Adobe Creative Cloud needs admin. Install it from the IT self-service app.
 
-- Homebrew goes in `~/homebrew`, and apps go in `~/Applications`.
-- `adobe-creative-cloud` needs sudo. It is skipped. Install it
-  from the IT self-service app. The list is `adminCasks` in `packages.toml`.
-- The Xcode command line tools still need an admin once. The script stops and
-  tells you if they are missing.
-- Without bottles in a non-default prefix, some brews build from source, so the
-  first run is slower.
+Microsoft products (Office, Teams, Outlook, OneDrive, Edge) are managed by work.
+The install script fails if one is added to the list.
 
-## Do not run it through `su`
+Your login shell stays zsh. `~/.zshrc` gets a three-line block at the end that
+loads `~/.config/zsh/work.zsh` (starship, zoxide, atuin, fzf, aliases).
 
-Run the install line as the user who owns the Mac. Under `su adminuser`, `$HOME`
-is the admin's home: apps and dotfiles install there, and the admin keychain
-keeps asking to be reset. The script refuses to run as the wrong user.
-
-The only admin step is the Xcode command line tools. Run that one with su:
-
-```sh
-su adminuser -c 'curl -fsSL https://raw.githubusercontent.com/tpl-digital-experience/work-dotfiles/main/admin-steps.sh | sh'
-```
-
-Docker Desktop runs without admin rights. It installs to `~/Applications`.
-
-## Change the app list
+## Change the list
 
 Edit `.chezmoidata/packages.toml`, then:
 

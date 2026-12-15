@@ -1,12 +1,31 @@
-# Apps and tools for the work Mac. Edit this list, then run `chezmoi apply`.
-# Do NOT add Microsoft products (Office, Teams, Outlook, OneDrive, Edge,
-# VS Code): work manages those. The brewfile script refuses to run if one
-# is listed.
+# Apps and tools for the work Mac. Edit, then run `chezmoi apply`.
+#
+# required: installed first. If one fails, the whole run fails loudly.
+# optional: installed second. A failure here only prints a warning.
+# manual:   needs admin rights. Install from the IT self-service app.
+#
+# Do not add Microsoft products (Office, Teams, Outlook, OneDrive, Edge): work
+# manages those. The brewfile script refuses to run if one is listed.
 
-[homebrew]
-# Casks that install with a .pkg and need sudo. Skipped when the user has no
-# admin rights (userMode); install them through the IT self-service app instead.
-adminCasks = ["adobe-creative-cloud"]
+[required]
+brews = [
+  "docker",
+  "docker-buildx",
+  "docker-compose",
+  "node",
+  "php",
+  "pnpm",
+  "yarn",
+]
+casks = [
+  "claude",
+  "claude-code",
+  "docker-desktop",
+  "google-chrome",
+  "visual-studio-code",
+]
+
+[optional]
 brews = [
   "atuin",
   "bat",
@@ -15,14 +34,10 @@ brews = [
   "btop",
   "chezmoi",
   "direnv",
-  "docker",
-  "docker-buildx",
-  "docker-compose",
-  "duf",
   "dust",
+  "duf",
   "eza",
   "fd",
-  "fish",
   "fzf",
   "gh",
   "git",
@@ -35,7 +50,6 @@ brews = [
   "lazygit",
   "mise",
   "neovim",
-  "pnpm",
   "ripgrep",
   "starship",
   "tealdeer",
@@ -45,11 +59,8 @@ brews = [
   "zsh-syntax-highlighting",
 ]
 casks = [
-  "adobe-creative-cloud",
   "appcleaner",
   "bitwarden",
-  "claude",
-  "docker-desktop",
   "font-jetbrains-mono-nerd-font",
   "ghostty",
   "herd",
@@ -63,5 +74,5 @@ casks = [
   "thebrowsercompany-dia",
 ]
 
-[fisher]
-plugins = ["jorgebucaran/fisher", "PatrickF1/fzf.fish"]
+[manual]
+casks = ["adobe-creative-cloud"]

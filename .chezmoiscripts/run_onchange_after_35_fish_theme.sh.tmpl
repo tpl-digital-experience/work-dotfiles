@@ -1,6 +1,0 @@
-#!/bin/sh
-# fish theme hash: {{ include "dot_config/fish/themes/Catppuccin Mocha.theme" | sha256sum }}
-FISH={{ .homebrewPath }}/bin/fish
-[ -x "$FISH" ] || exit 0
-"$FISH" -c 'fish_config theme save "Catppuccin Mocha"' >/dev/null 2>&1 || echo "fish theme not applied" >&2
-exit 0

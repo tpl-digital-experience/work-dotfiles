@@ -1,31 +1,39 @@
 #!/bin/sh
 {{- /* Guard: work manages Microsoft products. Fail loudly if one sneaks in. */}}
-{{- $all := concat .homebrew.brews .homebrew.casks }}
+{{- $all := concat .required.brews .required.casks .optional.brews .optional.casks }}
 {{- range $all }}
-{{- if regexMatch "(?i)microsoft|office|teams|outlook|onedrive|edge|visual-studio-code|vscode" . }}
+{{- if regexMatch "(?i)microsoft|office|teams|outlook|onedrive|msedge|microsoft-edge" . }}
 {{- fail (printf "%q is a Microsoft product; work manages it. Remove it from .chezmoidata/packages.toml" .) }}
 {{- end }}
 {{- end }}
-# packages hash: {{ .homebrew | toJson | sha256sum }}
+# packages hash: {{ list .required .optional | toJson | sha256sum }}
+set -u
 eval "$({{ .homebrewPath }}/bin/brew shellenv)"
-# --no-upgrade: install what is missing, never upgrade everything else.
-export HOMEBREW_NO_AUTO_UPDATE=1
-export HOMEBREW_NO_INSTALL_CLEANUP=1
-{{ if .userMode -}}
-# No admin rights: apps go in ~/Applications, and casks that need sudo are skipped.
+# Install what is missing; never upgrade everything else.
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ANALYTICS=1
+# No admin rights: apps go in ~/Applications, not /Applications.
 export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
 mkdir -p "$HOME/Applications"
-{{ end -}}
-brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE{{ if .userMode }} || echo "!! some packages failed (casks that need sudo cannot install without admin rights)" >&2{{ end }}
-{{ range .homebrew.brews -}}
+
+echo "==> Required"
+brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE || { echo "!! A required package failed. Fix it, then run: chezmoi apply" >&2; exit 1; }
+{{ range .required.brews -}}
 brew {{ . | quote }}
 {{ end -}}
-{{ range .homebrew.casks -}}
-{{ if not (and $.userMode (has . $.homebrew.adminCasks)) -}}
+{{ range .required.casks -}}
 cask {{ . | quote }}
 {{ end -}}
+BREWFILE
+
+echo "==> Optional"
+brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE || echo "!! Some optional packages failed. Run chezmoi apply to retry." >&2
+{{ range .optional.brews -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ range .optional.casks -}}
+cask {{ . | quote }}
 {{ end -}}
 BREWFILE
-{{ if .userMode -}}
-echo "Skipped (need admin, ask IT or use self-service): {{ join ", " .homebrew.adminCasks }}"
-{{ end -}}
+
+echo "Install by hand (needs admin): {{ join ", " .manual.casks }}"
+exit 0

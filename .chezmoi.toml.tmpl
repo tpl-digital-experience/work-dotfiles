@@ -1,14 +1,6 @@
 {{- $name := promptStringOnce . "gitName" "Git name" "Mehrad" -}}
 {{- $email := promptStringOnce . "gitEmail" "Git email (work)" -}}
-{{- /* userMode: no admin rights, so no sudo. Homebrew lives in ~/homebrew and apps go in ~/Applications.
-       Force with WORK_USER_MODE=1. */ -}}
-{{- $groups := printf " %s " (output "id" "-Gn" | trim) -}}
-{{- $userMode := or (not (contains " admin " $groups)) (env "WORK_USER_MODE") | not | not -}}
-{{- $brew := "/opt/homebrew" -}}
-{{- if ne .chezmoi.arch "arm64" }}{{ $brew = "/usr/local" }}{{ end -}}
-{{- if $userMode }}{{ $brew = printf "%s/homebrew" .chezmoi.homeDir }}{{ end -}}
 [data]
-  homebrewPath = {{ $brew | quote }}
-  userMode = {{ $userMode }}
+  homebrewPath = "/opt/homebrew"
   gitName = {{ $name | quote }}
   gitEmail = {{ $email | quote }}
